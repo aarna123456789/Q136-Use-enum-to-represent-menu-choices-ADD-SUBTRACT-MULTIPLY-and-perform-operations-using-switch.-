@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+enum Menu
+{
+    ADD,
+    SUBTRACT,
+    MULTIPLY
+};
+
+int main()
+{
+    enum Menu choice;
+    char operation[20];
+    int a, b, result;
+
+    scanf("%s %d %d", operation, &a, &b);
+
+    if (operation[0] == 'A')
+        choice = ADD;
+    else if (operation[0] == 'S')
+        choice = SUBTRACT;
+    else
+        choice = MULTIPLY;
+
+    switch (choice)
+    {
+        case ADD:
+            result = a + b;
+            printf("%d", result);
+            break;
+
+        case SUBTRACT:
+            result = a - b;
+            printf("%d", result);
+            break;
+
+        case MULTIPLY:
+            result = a * b;
+            printf("%d", result);
+            break;
+    }
+
+    return 0;
+}
